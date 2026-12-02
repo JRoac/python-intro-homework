@@ -29,6 +29,7 @@ try:
                 print(f"Skipping row with missing column: {row}")
                 skipped_rows += 1
         print("\n---Clean Data Summary---")
+        print(f"Rows attempted: {len(clean_data) + skipped_rows}")
         print(f"Valid rows:{len(clean_data)}")
         print(f"Skipped rows: {skipped_rows}")
 
@@ -38,6 +39,6 @@ try:
 
         total = sum(record["amount"] for record in clean_data)
         print(f"\nTotal Amount: {total:.2f}")
-                    
+
 except FileNotFoundError:
     print("Error: File not found. Check your file path.")
